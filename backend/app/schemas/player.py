@@ -8,7 +8,7 @@ class PlayerBase(BaseModel):
     first_name: str = Field(..., min_length=2, max_length=50)
     last_name: str = Field(..., min_length=2, max_length=50)
     company: str = Field(..., min_length=2, max_length=100)
-    license_number: str = Field(..., pattern=r'^L\\d{6}$')
+    license_number: str = Field(..., pattern=r'^L\d{6}$')
     
     @validator('first_name', 'last_name')
     def validate_name(cls, v):
