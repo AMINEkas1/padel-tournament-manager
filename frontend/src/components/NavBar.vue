@@ -1,7 +1,3 @@
-// ============================================
-// FICHIER : frontend/src/components/NavBar.vue
-// ============================================
-
 <template>
   <nav class="bg-blue-600 text-white shadow-lg">
     <div class="container mx-auto px-4">
@@ -26,6 +22,9 @@
           </router-link>
           <router-link to="/results" class="px-3 py-2 rounded hover:bg-blue-700">
             Résultats
+          </router-link>
+          <router-link to="/teams" class="px-3 py-2 rounded hover:bg-blue-700">
+            Équipes
           </router-link>
           <router-link 
             v-if="authStore.isAdmin" 
