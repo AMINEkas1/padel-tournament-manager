@@ -27,6 +27,7 @@ class PlayerUpdate(BaseModel):
     last_name: Optional[str] = Field(None, min_length=2, max_length=50)
     birth_date: Optional[date] = None
     photo_url: Optional[str] = None
+    company: Optional[str] = Field(None, min_length=2, max_length=100)
     
     @validator('first_name', 'last_name')
     def validate_name(cls, v):
