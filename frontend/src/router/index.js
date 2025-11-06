@@ -6,6 +6,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import HomePage from '../views/HomePage.vue'
 import LoginPage from '../views/LoginPage.vue'
+import TeamsPage from '../views/TeamsPage.vue'
 
 const routes = [
   {
@@ -19,6 +20,13 @@ const routes = [
     name: 'login',
     component: LoginPage,
     meta: { requiresAuth: false }
+  },
+  {
+    path: '/teams',
+    name: 'teams',
+    component: TeamsPage,
+    meta: { requiresAuth: true, requiresAdmin: true }
+
   }
   // TODO: Ajouter les autres routes (Planning, Matchs, Résultats, Admin, Profil)
 ]
