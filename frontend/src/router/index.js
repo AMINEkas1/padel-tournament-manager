@@ -6,6 +6,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import HomePage from '../views/HomePage.vue'
 import LoginPage from '../views/LoginPage.vue'
+import TeamsPage from '../views/TeamsPage.vue'
 import PlayersPage from '../views/PlayersPage.vue'
 
 const routes = [
@@ -22,7 +23,12 @@ const routes = [
     meta: { requiresAuth: false }
   },
   {
-  path: '/players',
+    path: '/teams',
+    name: 'teams',
+    component: TeamsPage,
+    meta: { requiresAuth: true, requiresAdmin: true }},
+  {
+    path: '/players',
   name: 'Players',
   component: PlayersPage,
   meta: { requiresAuth: true, requiresAdmin: true }
