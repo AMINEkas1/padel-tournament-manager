@@ -4,6 +4,7 @@ from app.core.config import settings
 from app.api import auth
 from app.database import engine
 from app.models import models
+from app.api import players
 
 # Créer les tables
 models.Base.metadata.create_all(bind=engine)
@@ -34,6 +35,7 @@ async def add_security_headers(request, call_next):
 
 # Routes
 app.include_router(auth.router, prefix="/api/v1/auth", tags=["Authentication"])
+app.include_router(players.router, prefix="/api/v1")
 
 @app.get("/")
 def read_root():

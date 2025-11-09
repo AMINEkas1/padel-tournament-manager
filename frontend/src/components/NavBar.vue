@@ -34,6 +34,13 @@
           >
             Administration
           </router-link>
+          <router-link 
+              v-if="authStore.user?.role === 'ADMINISTRATEUR'"
+              to="/players" 
+              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md"
+            >
+              Joueurs
+        </router-link>
         </div>
 
         <!-- Menu utilisateur -->
