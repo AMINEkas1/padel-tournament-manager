@@ -8,6 +8,7 @@ import HomePage from '../views/HomePage.vue'
 import LoginPage from '../views/LoginPage.vue'
 import TeamsPage from '../views/TeamsPage.vue'
 import PlayersPage from '../views/PlayersPage.vue'
+import PoolPage from '../views/PoolPage.vue'
 
 const routes = [
   {
@@ -29,9 +30,15 @@ const routes = [
     meta: { requiresAuth: true, requiresAdmin: true }},
   {
     path: '/players',
-  name: 'Players',
-  component: PlayersPage,
-  meta: { requiresAuth: true, requiresAdmin: true }
+    name: 'Players',
+    component: PlayersPage,
+    meta: { requiresAuth: true, requiresAdmin: true }
+  },
+  {
+    path: '/pools',
+    name: 'pools',
+    component: PoolPage,
+    meta: { requiresAuth: true, requiresAdmin: true }
   }
   // TODO: Ajouter les autres routes (Planning, Matchs, Résultats, Admin, Profil)
 ]

@@ -6,6 +6,7 @@ from app.database import engine
 from app.models import models
 from app.api import players
 from app.api import teams
+from app.api import pools
 
 # Créer les tables
 models.Base.metadata.create_all(bind=engine)
@@ -38,7 +39,8 @@ async def add_security_headers(request, call_next):
 app.include_router(auth.router, prefix="/api/v1/auth", tags=["Authentication"])
 app.include_router(players.router, prefix="/api/v1")
 app.include_router(teams.router, prefix="/api/v1")  
-
+#added this pool route
+app.include_router(pools.router, prefix="/api/v1")
 @app.get("/")
 def read_root():
     return {"message": "Bienvenue sur l'API Corpo Padel", "version": "1.0.0"}
