@@ -40,6 +40,9 @@
             >
               Joueurs
         </router-link>
+        <router-link to="/pools" class="px-3 py-2 rounded hover:bg-blue-700">
+            Pools
+          </router-link>
         </div>
 
         <!-- Menu utilisateur -->
