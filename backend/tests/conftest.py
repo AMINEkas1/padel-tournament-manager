@@ -10,6 +10,9 @@ from app.main import app
 from app.database import Base, get_db
 from app.models.models import User
 from app.core.security import get_password_hash
+from app.models.models import Player, Team, Pool, Event, Match 
+from datetime import date, time, timedelta
+
 
 # Base de données de test en mémoire
 SQLALCHEMY_DATABASE_URL = "sqlite:///./test.db"
@@ -76,3 +79,65 @@ def test_admin(db_session):
     db_session.commit()
     db_session.refresh(admin)
     return admin
+
+@pytest.fixture
+def setup_event_data(db_session):
+    """
+    Crée les données minimales nécessaires pour tester GET /events :
+    Joueurs -> Équipes -> Événement -> Match.
+    """
+    # 1. CRÉATION DES JOUEURS
+    player_j1 = Player(
+        first_name="Jean", last_name="Dupont", company="TechCorp", 
+        license_number="L100001", birth_date=date(1990, 1, 1)
+    )
+    player_j2 = Player(
+        first_name="Alice", last_name="Martin", company="TechCorp", 
+        license_number="L100002", birth_date=date(1992, 5, 5)
+    )
+    player_j3 = Player(
+        first_name="Bob", last_name="Durand", company="InnovLtd", 
+        license_number="L200001", birth_date=date(1985, 12, 1)
+    )
+    player_j4 = Player(
+        first_name="Clara", last_name="Petit", company="InnovLtd", 
+        license_number="L200002", birth_date=date(1995, 8, 8)
+    )
+    db_session.add_all([player_j1, player_j2, player_j3, player_j4])
+    db_session.flush() # Pour obtenir les IDs
+
+    # 2. CRÉATION DES ÉQUIPES
+    team_t1 = Team(company="TechCorp", player1_id=player_j1.id, player2_id=player_j2.id)
+    team_t2 = Team(company="InnovLtd", player1_id=player_j3.id, player2_id=player_j4.id)
+    db_session.add_all([team_t1, team_t2])
+    db_session.flush()
+
+    # 3. CRÉATION DES ÉVÉNEMENTS
+    today = date.today()
+    tomorrow = today + timedelta(days=1)
+    
+    # Événement 1: Ce mois-ci (pour le test de filtre 'month')
+    event_e1 = Event(event_date=today, event_time=time(19, 30))
+    # Événement 2: Un autre événement (pour le test du décompte)
+    event_e2 = Event(event_date=tomorrow, event_time=time(20, 0))
+    db_session.add_all([event_e1, event_e2])
+    db_session.flush()
+
+    # 4. CRÉATION DES MATCHS
+    match_m1 = Match(
+        event_id=event_e1.id, team1_id=team_t1.id, team2_id=team_t2.id, 
+        court_number=1, status="A_VENIR"
+    )
+    match_m2 = Match(
+        event_id=event_e2.id, team1_id=team_t1.id, team2_id=team_t2.id, 
+        court_number=5, status="A_VENIR"
+    )
+    db_session.add_all([match_m1, match_m2])
+    
+    db_session.commit()
+    return {
+        "event1": event_e1, 
+        "team1": team_t1, 
+        "team2": team_t2,
+        "player_id_1": player_j1.id
+    }
