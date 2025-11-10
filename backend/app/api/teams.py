@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from app.database import get_db
-from app.models.models import Team, Player, User, Match
+from app.models.models import Team, Player, User, Match, Pool
 from app.schemas.team import TeamCreate, TeamUpdate, TeamResponse
 from app.api.deps import get_current_user, require_admin
 
@@ -55,6 +55,14 @@ def create_team(
         if existing_team:
             raise HTTPException(status_code=409, detail=f"Le joueur {player_id} est déjà dans une autre équipe")
 
+    if team_data.pool_id:
+        pool = db.query(Pool).filter(Pool.id == team_data.pool_id).first()
+        if not pool:
+            raise HTTPException(status_code=404, detail='Poule non trouvee')
+        pool_size = db.query(Team).filter(Team.pool_id == team_data.pool_id).count()
+        if pool_size >= 6:
+            raise HTTPException(status_code=400, detail='Cette poule est deja complete (6 equipes maximum)')
+
     new_team = Team(
         company=player1.company,
         player1_id=team_data.player1_id,
@@ -85,6 +93,17 @@ def update_team(
         raise HTTPException(status_code=400, detail="Impossible de modifier une équipe ayant joué un match")
 
     update_data = team_data.dict(exclude_unset=True)
+
+    if "pool_id" in update_data:
+        new_pool_id = update_data["pool_id"]
+        if new_pool_id is not None:
+            pool = db.query(Pool).filter(Pool.id == new_pool_id).first()
+            if not pool:
+                raise HTTPException(status_code=404, detail="Poule non trouvé")
+            pool_size = db.query(Team).filter(Team.pool_id == new_pool_id).count()
+            if new_pool_id != team.pool_id and pool_size >= 6:
+                raise HTTPException(status_code=400, detail="Cette poule est deja complète (6 équipes maximum)")
+
     for field, value in update_data.items():
         setattr(team, field, value)
 
