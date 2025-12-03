@@ -10,13 +10,9 @@
       </button>
     </div>
 
-    <!-- Message de chargement -->
-    <div v-if="loading" class="text-center py-8">
-      <p class="text-gray-600">Chargement...</p>
-    </div>
 
     <!-- Liste des joueurs -->
-    <div v-else class="bg-white shadow rounded-lg overflow-hidden">
+    <div  class="bg-white shadow rounded-lg overflow-hidden">
       <table class="min-w-full">
         <thead class="bg-gray-100">
           <tr>
@@ -74,45 +70,73 @@
               <label class="block text-sm font-medium text-gray-700 mb-1">Prénom *</label>
               <input 
                 v-model="form.first_name" 
+                @input="markTouched('first_name')"
                 type="text" 
                 required
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                :class="[
+                  'w-full rounded-lg px-3 py-2 border focus:ring-2 focus:border-transparent',
+                  inputStatusClass('first_name')
+                ]"
                 placeholder="Jean"
               />
+              <p v-if="fieldError('first_name')" class="text-xs text-red-600 mt-1">
+                {{ fieldError('first_name') }}
+              </p>
             </div>
             
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">Nom *</label>
               <input 
                 v-model="form.last_name" 
+                @input="markTouched('last_name')"
                 type="text" 
                 required
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                :class="[
+                  'w-full rounded-lg px-3 py-2 border focus:ring-2 focus:border-transparent',
+                  inputStatusClass('last_name')
+                ]"
                 placeholder="Dupont"
               />
+              <p v-if="fieldError('last_name')" class="text-xs text-red-600 mt-1">
+                {{ fieldError('last_name') }}
+              </p>
             </div>
             
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">Entreprise *</label>
               <input 
                 v-model="form.company" 
+                @input="markTouched('company')"
                 type="text" 
                 required
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                :class="[
+                  'w-full rounded-lg px-3 py-2 border focus:ring-2 focus:border-transparent',
+                  inputStatusClass('company')
+                ]"
                 placeholder="Tech Corp"
               />
+              <p v-if="fieldError('company')" class="text-xs text-red-600 mt-1">
+                {{ fieldError('company') }}
+              </p>
             </div>
             
             <div v-if="!editingPlayer">
               <label class="block text-sm font-medium text-gray-700 mb-1">N° de licence *</label>
               <input 
                 v-model="form.license_number" 
+                @input="markTouched('license_number')"
                 type="text" 
                 required
                 pattern="L[0-9]{6}" 
                 placeholder="L123456"
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono"
+                :class="[
+                  'w-full rounded-lg px-3 py-2 border focus:ring-2 focus:border-transparent font-mono',
+                  inputStatusClass('license_number')
+                ]"
               />
+              <p v-if="fieldError('license_number')" class="text-xs text-red-600 mt-1">
+                {{ fieldError('license_number') }}
+              </p>
               <p class="text-xs text-gray-500 mt-1">Format : LXXXXXX (ex: L123456)</p>
             </div>
             
@@ -120,11 +144,18 @@
               <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
               <input 
                 v-model="form.email" 
+                @input="markTouched('email')"
                 type="email" 
                 required
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                :class="[
+                  'w-full rounded-lg px-3 py-2 border focus:ring-2 focus:border-transparent',
+                  inputStatusClass('email')
+                ]"
                 placeholder="jean.dupont@example.com"
               />
+              <p v-if="fieldError('email')" class="text-xs text-red-600 mt-1">
+                {{ fieldError('email') }}
+              </p>
             </div>
 
             <div>
@@ -173,6 +204,13 @@ const showModal = ref(false)
 const editingPlayer = ref(null)
 const saving = ref(false)
 const error = ref('')
+const touched = ref({
+  first_name: false,
+  last_name: false,
+  company: false,
+  license_number: false,
+  email: false
+})
 
 const form = ref({
   first_name: '',
@@ -182,6 +220,60 @@ const form = ref({
   email: '',
   birth_date: ''
 })
+
+const validators = {
+  first_name: (value) =>
+    value && value.trim().length >= 2 ? '' : 'Le prenom doit contenir au moins 2 caracteres.',
+  last_name: (value) =>
+    value && value.trim().length >= 2 ? '' : 'Le nom doit contenir au moins 2 caracteres.',
+  company: (value) =>
+    value && value.trim().length >= 2 ? '' : "L'entreprise est obligatoire.",
+  license_number: (value) =>
+    /^L[0-9]{6}$/.test((value || '').trim()) ? '' : 'Format de licence invalide (ex: L123456).',
+  email: (value) =>
+    /\S+@\S+\.\S+/.test((value || '').trim()) ? '' : 'Email invalide.'
+}
+
+const markTouched = (field) => {
+  touched.value[field] = true
+}
+
+const validationMessage = (field) => {
+  const validator = validators[field]
+  return validator ? validator(form.value[field] || '') : ''
+}
+
+const isFieldValid = (field) => validationMessage(field) === ''
+
+const inputStatusClass = (field) => {
+  if (!touched.value[field]) {
+    return 'border-gray-300 focus:ring-blue-500'
+  }
+  return isFieldValid(field)
+    ? 'border-green-500 focus:ring-green-500'
+    : 'border-red-500 focus:ring-red-500'
+}
+
+const fieldError = (field) => {
+  if (!touched.value[field]) return ''
+  return validationMessage(field)
+}
+
+const formatErrorMessage = (detail) => {
+  if (Array.isArray(detail) && detail.length) {
+    const first = detail[0]
+    if (first.loc?.includes('first_name') && first.type === 'string_too_short') {
+      return 'Le prenom doit contenir au moins 2 caracteres.'
+    }
+    if (first.loc?.includes('last_name') && first.type === 'string_too_short') {
+      return 'Le nom doit contenir au moins 2 caracteres.'
+    }
+    return first.msg || 'Erreur lors de la sauvegarde'
+  }
+  if (typeof detail === 'string') return detail
+  if (detail?.message) return detail.message
+  return 'Erreur lors de la sauvegarde'
+}
 
 const loadPlayers = async () => {
   loading.value = true
@@ -206,6 +298,13 @@ const openCreateModal = () => {
     email: '',
     birth_date: ''
   }
+  touched.value = {
+    first_name: false,
+    last_name: false,
+    company: false,
+    license_number: false,
+    email: false
+  }
   error.value = ''
   showModal.value = true
 }
@@ -218,6 +317,13 @@ const editPlayer = (player) => {
     company: player.company,
     birth_date: player.birth_date || ''
   }
+  touched.value = {
+    first_name: false,
+    last_name: false,
+    company: false,
+    license_number: false,
+    email: false
+  }
   error.value = ''
   showModal.value = true
 }
@@ -225,6 +331,18 @@ const editPlayer = (player) => {
 const savePlayer = async () => {
   saving.value = true
   error.value = ''
+
+  const fieldsToCheck = ['first_name', 'last_name', 'company']
+  if (!editingPlayer.value) {
+    fieldsToCheck.push('license_number', 'email')
+  }
+  const firstInvalid = fieldsToCheck.find((field) => !isFieldValid(field))
+  if (firstInvalid) {
+    fieldsToCheck.forEach((field) => markTouched(field))
+    error.value = validationMessage(firstInvalid)
+    saving.value = false
+    return
+  }
   
   try {
     if (editingPlayer.value) {
@@ -235,7 +353,7 @@ const savePlayer = async () => {
     await loadPlayers()
     closeModal()
   } catch (err) {
-    error.value = err.response?.data?.detail || 'Erreur lors de la sauvegarde'
+    error.value = formatErrorMessage(err.response?.data?.detail)
   } finally {
     saving.value = false
   }
