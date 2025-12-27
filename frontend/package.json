@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "echo 'Tests not implemented yet' && exit 0",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore || true",
+    "format": "prettier --write src/"
   },
   "dependencies": {
     "vue": "^3.3.4",
