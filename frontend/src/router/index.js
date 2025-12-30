@@ -11,6 +11,7 @@ import PlayersPage from '../views/PlayersPage.vue'
 import PoolPage from '../views/PoolPage.vue'
 import AdminPage from '../views/AdminPage.vue'
 import NotFoundPage from '../views/NotFoundPage.vue'
+import ProfilePage from '../views/ProfilePage.vue'
 
 const routes = [
   {
@@ -60,6 +61,13 @@ const routes = [
     name: 'not-found-catch',
     component: NotFoundPage,
     meta: { requiresAuth: false }
+  }
+  ,
+  {
+  path: '/profile',
+  name: 'Profile',
+  component: ProfilePage,
+  meta: { requiresAuth: true }
   }
 ]
 
