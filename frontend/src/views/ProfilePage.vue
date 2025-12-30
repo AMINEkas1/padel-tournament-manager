@@ -326,10 +326,25 @@ const changePassword = async () => {
     }
     setTimeout(() => { passwordSuccess.value = '' }, 3000)
   } catch (err) {
-    passwordError.value = err.response?.data?.detail || 'Erreur lors de la modification'
+    passwordError.value = formatPasswordError(err.response?.data?.detail)
   } finally {
     savingPassword.value = false
   }
+}
+const formatPasswordError = (detail) => {
+  if (Array.isArray(detail) && detail.length) {
+    const first = detail[0]
+    if (first.loc?.includes('current_password')) return 'Mot de passe actuel incorrect.'
+    if (first.loc?.includes('new_password')) return 'Le nouveau mot de passe doit contenir au moins 12 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.'
+    if (first.loc?.includes('confirm_password')) return 'Les mots de passe ne correspondent pas.'
+    return first.msg || 'Erreur lors de la modification'
+  }
+  if (typeof detail === 'string') {
+    if (detail.toLowerCase().includes('incorrect') || detail.toLowerCase().includes('incorrecte')) return 'Mot de passe actuel incorrect.'
+    return detail
+  }
+  if (detail?.message) return detail.message
+  return 'Erreur lors de la modification'
 }
 
 const getPhotoUrl = (photoPath) => {
