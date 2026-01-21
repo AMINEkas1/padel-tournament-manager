@@ -8,7 +8,10 @@ from app.api import players
 from app.api import teams
 from app.api import pools
 from app.api import admin
+from app.api import events
+from app.api import matches
 from app.api import profile
+from app.api import results
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 
@@ -53,6 +56,9 @@ app.include_router(teams.router, prefix="/api/v1")
 app.include_router(admin.router, prefix="/api/v1")
 app.include_router(pools.router, prefix="/api/v1")
 app.include_router(profile.router, prefix="/api/v1")
+app.include_router(events.router, prefix="/api/v1")
+app.include_router(matches.router, prefix="/api/v1")
+app.include_router(results.router, prefix="/api/v1")
 @app.get("/")
 def read_root():
     return {"message": "Bienvenue sur l'API Corpo Padel", "version": "1.0.0"}

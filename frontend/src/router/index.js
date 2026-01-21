@@ -12,6 +12,9 @@ import PoolPage from '../views/PoolPage.vue'
 import AdminPage from '../views/AdminPage.vue'
 import NotFoundPage from '../views/NotFoundPage.vue'
 import ProfilePage from '../views/ProfilePage.vue'
+import PlanningPage from '../views/PlanningPage.vue'
+import MatchesPage from '../views/MatchesPage.vue'
+import ResultsPage from '../views/ResultsPage.vue'
 
 const routes = [
   {
@@ -67,6 +70,24 @@ const routes = [
   path: '/profile',
   name: 'Profile',
   component: ProfilePage,
+  meta: { requiresAuth: true }
+  },
+  {
+  path: '/planning',
+  name: 'Planning',
+  component: PlanningPage,
+  meta: { requiresAuth: true }
+  },
+  {
+  path: '/matches',
+  name: 'Matches',
+  component: MatchesPage,
+  meta: { requiresAuth: true }
+  },
+  {
+  path: '/results',
+  name: 'Results',
+  component: ResultsPage,
   meta: { requiresAuth: true }
   }
 ]
