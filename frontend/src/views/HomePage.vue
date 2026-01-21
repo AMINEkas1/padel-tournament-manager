@@ -57,24 +57,27 @@
               <h3 class="action-title">Profil</h3>
               <p class="action-copy">Gérez vos informations personnelles</p>
             </router-link>
-
+             <div v-if="authStore.isAdmin" class="admin-panel">
             <router-link to="/teams" class="action-card">
               <span class="action-icon" aria-hidden="true">&#x1F91D;</span>
-              <h3 class="action-title">&#201;quipes</h3>
+              <h3 class="action-title">équipes</h3>
               <p class="action-copy">Gérez vos équipes de padel</p>
             </router-link>
-
+          </div>
+           <div v-if="authStore.isAdmin" class="admin-panel">
             <router-link to="/players" class="action-card">
               <span class="action-icon" aria-hidden="true">&#x1F3AF;</span>
               <h3 class="action-title">Joueurs</h3>
               <p class="action-copy">Gérez les joueurs participants</p>
             </router-link>
-
+        </div>
+           <div v-if="authStore.isAdmin" class="admin-panel">
             <router-link to="/pools" class="action-card">
               <span class="action-icon" aria-hidden="true">&#x1F3C6;</span>
               <h3 class="action-title">Poules</h3>
               <p class="action-copy">Organisez les poules de competition</p>
             </router-link>
+        </div>
             <div v-if="authStore.isAdmin" class="admin-panel">
             <router-link to="/admin" class="action-card">
               <span class="action-icon" aria-hidden="true">&#x1F4BC;</span>
