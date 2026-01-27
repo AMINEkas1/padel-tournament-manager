@@ -16,6 +16,7 @@
         <table class="min-w-full">
           <thead class="bg-gray-100">
             <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">ID</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Entreprise</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Joueur 1</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Joueur 2</th>
@@ -25,6 +26,7 @@
           </thead>
           <tbody class="divide-y divide-gray-200">
             <tr v-for="team in teams" :key="team.id" class="hover:bg-gray-50">
+              <td class="px-6 py-7 text-sm">{{ team.id }}</td>
               <td class="px-6 py-4 text-sm">{{ team.company }}</td>
               <td class="px-6 py-4 text-sm">{{ team.player1.first_name }} {{ team.player1.last_name }}</td>
               <td class="px-6 py-4 text-sm">{{ team.player2.first_name }} {{ team.player2.last_name }}</td>
