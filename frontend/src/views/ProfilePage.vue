@@ -7,7 +7,7 @@
     </div>
 
     <div v-else class="space-y-6">
-      <!-- Informations générales -->
+      <!-- Informations générale -->
       <div class="bg-white shadow rounded-lg p-6">
         <div class="flex items-center gap-6 mb-6">
           <!-- Photo de profil -->
