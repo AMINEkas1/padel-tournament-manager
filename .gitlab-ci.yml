@@ -181,7 +181,9 @@ frontend:test:
 
 frontend:cypress:
   stage: test
-  image: cypress/included:13.6.0
+  image:
+    name: cypress/included:13.6.0
+    entrypoint: [""]
   rules:
     - if: '$CI_COMMIT_BRANCH == "medelpartie"'
       changes:
@@ -196,6 +198,7 @@ frontend:cypress:
     - npm ci
   script:
     - echo "Running Cypress E2E..."
+    - mkdir -p cypress/videos cypress/screenshots
     - npm run dev -- --host 0.0.0.0 --port 5173 &
     - sleep 10
     - npx cypress run --config baseUrl=http://localhost:5173
