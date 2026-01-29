@@ -10,12 +10,13 @@
         </button>
       </div>
   
-      <div v-if="loading" class="text-center py-8 text-gray-600">Chargement...</div>
+      <!--<div v-if="loading" class="text-center py-8 text-gray-600">Chargement...</div>-->
   
-      <div v-else class="bg-white shadow rounded-lg overflow-hidden">
+      <div class="bg-white shadow rounded-lg overflow-hidden">
         <table class="min-w-full">
           <thead class="bg-gray-100">
             <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">ID</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Entreprise</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Joueur 1</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Joueur 2</th>
@@ -25,6 +26,7 @@
           </thead>
           <tbody class="divide-y divide-gray-200">
             <tr v-for="team in teams" :key="team.id" class="hover:bg-gray-50">
+              <td class="px-6 py-7 text-sm">{{ team.id }}</td>
               <td class="px-6 py-4 text-sm">{{ team.company }}</td>
               <td class="px-6 py-4 text-sm">{{ team.player1.first_name }} {{ team.player1.last_name }}</td>
               <td class="px-6 py-4 text-sm">{{ team.player2.first_name }} {{ team.player2.last_name }}</td>
@@ -70,9 +72,14 @@
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Poule</label>
                 <select v-model="form.pool_id" class="w-full border rounded px-3 py-2">
-                  <option value="">—</option>
-                  <option v-for="pool in pools" :key="pool.id" :value="pool.id">
-                    {{ pool.name }}
+                  <option :value="null">—</option>
+                  <option
+                    v-for="pool in pools"
+                    :key="pool.id"
+                    :value="pool.id"
+                    :disabled="isPoolOptionDisabled(pool)"
+                  >
+                    {{ pool.name }} ({{ pool.teams?.length || 0 }}/6{{ isPoolOptionDisabled(pool) ? ' - complet' : '' }})
                   </option>
                 </select>
               </div>
@@ -100,18 +107,35 @@
   
   const teams = ref([])
   const players = ref([])
-  const pools = ref([])
-  const loading = ref(false)
-  const showModal = ref(false)
-  const editingTeam = ref(null)
-  const saving = ref(false)
-  const error = ref('')
-  
-  const form = ref({
-    player1_id: '',
-    player2_id: '',
-    pool_id: ''
-  })
+const pools = ref([])
+const loading = ref(false)
+const showModal = ref(false)
+const editingTeam = ref(null)
+const saving = ref(false)
+const error = ref('')
+
+const normalizeId = (value) => {
+  if (value === '' || value === null || value === undefined) {
+    return null
+  }
+  return Number(value)
+}
+
+const isPoolOptionDisabled = (pool) => {
+  if (!pool?.teams) {
+    return false
+  }
+  if (editingTeam.value?.pool?.id === pool.id) {
+    return false
+  }
+  return pool.teams.length >= 6
+}
+
+const form = ref({
+  player1_id: '',
+  player2_id: '',
+  pool_id: null
+})
   
   const loadTeams = async () => {
     loading.value = true
@@ -134,21 +158,24 @@
     }
   }
   
-  const loadPools = async () => {
-    try {
-      const response = await api.get('/pools')
-      pools.value = response.data
-    } catch (err) {
-      console.error('Erreur chargement poules:', err)
-    }
+const loadPools = async () => {
+  try {
+    const response = await api.get('/pools')
+    pools.value = response.data.map(pool => ({
+      ...pool,
+      teams: pool.teams ?? []
+    }))
+  } catch (err) {
+    console.error('Erreur chargement poules:', err)
   }
+}
   
   const openCreateModal = () => {
     editingTeam.value = null
     form.value = {
       player1_id: '',
       player2_id: '',
-      pool_id: ''
+      pool_id: null
     }
     error.value = ''
     showModal.value = true
@@ -159,24 +186,37 @@
     form.value = {
       player1_id: team.player1.id,
       player2_id: team.player2.id,
-      pool_id: team.pool?.id || ''
+      pool_id: team.pool?.id ?? null
     }
     error.value = ''
     showModal.value = true
   }
   
-  const saveTeam = async () => {
-    saving.value = true
-    error.value = ''
-    try {
-      if (editingTeam.value) {
-        await api.put(`/teams/${editingTeam.value.id}`, form.value)
-      } else {
-        await api.post('/teams', form.value)
-      }
-      await loadTeams()
-      closeModal()
-    } catch (err) {
+const saveTeam = async () => {
+  saving.value = true
+  error.value = ''
+  const payload = {
+    player1_id: normalizeId(form.value.player1_id),
+    player2_id: normalizeId(form.value.player2_id),
+    pool_id: normalizeId(form.value.pool_id)
+  }
+
+  if (payload.player1_id === null || payload.player2_id === null) {
+    error.value = 'Les deux joueurs sont obligatoires'
+    saving.value = false
+    return
+  }
+
+  try {
+    if (editingTeam.value) {
+      await api.put(`/teams/${editingTeam.value.id}`, payload)
+    } else {
+      await api.post('/teams', payload)
+    }
+    await loadTeams()
+    await loadPools()
+    closeModal()
+  } catch (err) {
       error.value = err.response?.data?.detail || 'Erreur lors de la sauvegarde'
     } finally {
       saving.value = false
@@ -188,6 +228,7 @@
     try {
       await api.delete(`/teams/${team.id}`)
       await loadTeams()
+      await loadPools()
     } catch (err) {
       alert(err.response?.data?.detail || 'Erreur lors de la suppression')
     }
