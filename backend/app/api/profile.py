@@ -12,7 +12,7 @@ from app.core.security import verify_password, get_password_hash
 
 router = APIRouter(prefix="/profile", tags=["profile"])
 
-# Configuration upload
+# Configuration uploade
 UPLOAD_DIR = Path("uploads/profiles")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png"}
