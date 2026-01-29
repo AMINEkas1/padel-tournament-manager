@@ -27,7 +27,7 @@ def login_get_token(client, email, password):
 
 
 def test_get_my_profile(client, db_session, test_user):
-	# Préparer un player lié à l'utilisateur
+	# Préparer un player lié à l'utilisateu
 	create_player_for_user(db_session, test_user)
 
 	token = login_get_token(client, "test@example.com", "ValidP@ssw0rd123")
