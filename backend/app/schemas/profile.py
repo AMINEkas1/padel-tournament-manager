@@ -76,7 +76,7 @@ class PlayerInfo(BaseModel):
     class Config:
         from_attributes = True
 
-
+#o
 class ProfileResponse(BaseModel):
     user: UserInfo
     player: Optional[PlayerInfo]
