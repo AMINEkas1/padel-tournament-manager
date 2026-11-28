@@ -14,7 +14,7 @@ Application web fullstack de gestion de tournois corporatifs de padel (inscripti
 
 ---
 
-## ✨ Fonctionnalités Principales
+##  Fonctionnalités Principales
 
 - **Authentification & Sécurité :** Connexion par tokens **JWT**, gestion fine des rôles (**RBAC** : Administrateur / Joueur), protection anti-brute force (blocage après 5 tentatives) et sécurisation des accès aux ressources (prévention des failles IDOR).
 - **Gestion des Joueurs & Équipes :** Création et administration des profils joueurs, composition des binômes et répartition par niveaux/poules.
@@ -23,7 +23,7 @@ Application web fullstack de gestion de tournois corporatifs de padel (inscripti
 
 ---
 
-## 🛠️ Stack Technique & Architecture
+##  Stack Technique & Architecture
 
 - **Frontend :** Vue.js 3 (Composition API), Vue Router (navigation guards), Pinia (gestion d'état), Axios.
 - **Backend :** Python, FastAPI, SQLAlchemy (ORM), Pydantic.
@@ -56,7 +56,7 @@ padel-tournament-manager/
 
 ---
 
-## 👨‍💻 Contributions Principales (Amine KASSEMI)
+##  Contributions Principales (Amine KASSEMI)
 
 - Conception et développement de l'**API REST** sous FastAPI et modélisation de la base de données relationnelle.
 - Implémentation de la couche de **sécurité** (authentification JWT, gestion des permissions RBAC et correction des vulnérabilités IDOR).
@@ -65,7 +65,7 @@ padel-tournament-manager/
 
 ---
 
-## 🚀 Installation & Démarrage Rapide
+## Installation & Démarrage Rapide
 
 ### 1. Backend (FastAPI)
 ```bash
@@ -91,13 +91,13 @@ npm run dev
 ```
 *Application accessible sur : `http://localhost:5173`*
 
-### 🔐 Identifiants de démonstration
+###  Identifiants de démonstration
 - **Email :** `admin@padel.com`
 - **Mot de passe :** `Admin@2025!`
 
 ---
 
-## 🧪 Exécution des Tests
+##  Exécution des Tests
 
 ```bash
 # Tests Backend (Pytest)
