@@ -10,7 +10,7 @@
 Application web fullstack de gestion de tournois corporatifs de padel (inscriptions, constitution des équipes et poules, planification des matchs et suivi des classements en temps réel).  
 *Projet réalisé en équipe Agile de 4 étudiants dans le cadre du cycle d'ingénieur informatique à **Polytech Tours**.*
 
-> **Note :** Ce dépôt a été transféré depuis le dépôt GitLab universitaire de Polytech Tours à des fins de présentation portfolio (historique consolidé en un commit initial).
+> **Note :** Ce dépôt a été transféré depuis le dépôt GitLab universitaire de Polytech Tours à des fins de présentation portfolio.
 
 ---
 
